@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crane Class — Brand & Content Guidelines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inconsolata:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black:       #111110;
+    --ink:         #1e1e1c;
+    --dark:        #2d2d2a;
+    --mid:         #6b6b65;
+    --muted:       #9a9a92;
+    --border:      #ddddd6;
+    --border-lite: #eeeee8;
+    --surface:     #f7f7f4;
+    --white:       #fafaf8;
+    --page:        #ffffff;
+
+    --brand:       #817f58;
+    --brand-dark:  #5e5c3e;
+    --brand-lite:  #eeeee0;
+    --brand-mid:   #b0ae88;
+
+    --danger-bg:   #fdf2f2;
+    --danger-bdr:  #f0d4d4;
+    --danger-text: #9b3535;
+
+    --ok-bg:       #f2f5f0;
+    --ok-bdr:      #cddbc8;
+    --ok-text:     #2e5e28;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--black);
+    padding: 0 56px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+  }
+
+  .logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  .logo-dot { color: var(--brand); }
+
+  .header-right { display: flex; align-items: center; gap: 32px; }
+
+  .header-tag {
+    font-family: 'Inconsolata', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .header-badge {
+    font-family: 'Inconsolata', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brand);
+    border: 1px solid rgba(129,127,88,0.4);
+    padding: 3px 10px;
+    border-radius: 2px;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--black);
+    padding: 72px 56px 64px;
+    display: grid;
+    grid-template-columns: 5fr 4fr;
+    gap: 80px;
+    align-items: end;
+    border-bottom: 3px solid var(--brand);
+  }
+
+  .hero-label {
+    font-family: 'Inconsolata', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--brand);
+  }
+
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: clamp(48px, 6vw, 80px);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  .hero-title .accent { color: var(--brand); }
+
+  .hero-right { padding-bottom: 4px; }
+
+  .hero-statement {
+    font-size: 15px;
+    font-weight: 400;
+    color: #a8a89e;
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+
+  .hero-statement strong { color: #d8d8d0; font-weight: 500; }
+
+  .hero-rule { display: flex; align-items: center; gap: 16px; }
+  .hero-rule-line { flex: 1; height: 1px; background: rgba(255,255,255,0.08); }
+  .hero-rule-text {
+    font-family: 'Inconsolata', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* BODY */
+  .body-wrap { max-width: 1200px; margin: 0 auto; padding: 0 56px 80px; }
+
+  /* SECTION */
+  .section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+  .section:last-of-type { border-bottom: none; }
+
+  .section-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+
+  .section-num {
+    font-family: 'Inconsolata', monospace;
+    font-size: 10px;
+    color: var(--brand);
+    letter-spacing: 0.12em;
+    opacity: 0.8;
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .section-meta-line { flex: 1; height: 1px; background: var(--border-lite); }
+
+  /* GRIDS */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+
+  /* AUDIENCE CARDS */
+  .audience-card {
+    background: var(--white);
+    padding: 28px 28px 32px;
+  }
+
+  .audience-card-type {
+    font-family: 'Inconsolata', monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin-bottom: 14px;
+  }
+
+  .audience-card-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 19px;
+    letter-spacing: 0.02em;
+    color: var(--black);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    line-height: 1.1;
+  }
+
+  .audience-card-desc {
+    font-size: 13px;
+    color: var(--mid);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .audience-card.secondary { background: var(--surface); }
+  .audience-card.secondary .audience-card-type { color: var(--muted); }
+  .audience-card.secondary .audience-card-name { color: var(--dark); font-weight: 500; font-size: 15px; }
+
+  /* ATTRACT / REPEL */
+  .split-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--border); }
+
+  .panel { padding: 32px; }
+  .panel-left { border-right: 1px solid var(--border); background: var(--ok-bg); }
+  .panel-right { background: var(--danger-bg); }
+
+  .panel-label {
+    font-family: 'Inconsolata', monospace;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .panel-left .panel-label { color: var(--ok-text); }
+  .panel-right .panel-label { color: var(--danger-text); }
+
+  .panel-label::before {
+    content: '';
+    width: 16px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+
+  .panel-list { list-style: none; }
+
+  .panel-list li {
+    font-size: 14px;
+    font-weight: 400;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--ok-bdr);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    line-height: 1.45;
+  }
+
+  .panel-right .panel-list li { border-bottom-color: var(--danger-bdr); }
+  .panel-list li:last-child { border-bottom: none; padding-bottom: 0; }
+  .panel-left .panel-list li { color: var(--ok-text); }
+  .panel-right .panel-list li { color: var(--danger-text); }
+
+  .panel-list li::before {
+    font-family: 'Inconsolata', monospace;
+    font-size: 11px;
+    opacity: 0.5;
+    flex-shrink: 0;
+    padding-top: 1px;
+  }
+
+  .panel-left .panel-list li::before { content: '+'; }
+  .panel-right .panel-list li::before { content: '×'; }
+
+  .note-bar {
+    background: var(--brand-lite);
+    border: 1px solid var(--brand-mid);
+    border-top: none;
+    padding: 16px 24px;
+  }
+
+  .note-bar p { font-size: 13px; color: var(--brand-dark); line-height: 1.65; }
+
+  /* VOICE */
+  .voice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .voice-block { border: 1px solid var(--border); padding: 28px; }
+  .voice-block-yes { border-left: 3px solid var(--brand); }
+  .voice-block-no  { border-left: 3px solid var(--danger-text); background: var(--danger-bg); border-color: var(--danger-bdr); }
+
+  .voice-label {
+    font-family: 'Inconsolata', monospace;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .voice-block-yes .voice-label { color: var(--brand); }
+  .voice-block-no  .voice-label { color: var(--danger-text); }
+
+  .tag-group { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .tag {
+    font-family: 'Inconsolata', monospace;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    padding: 4px 11px;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+
+  .tag-yes { background: var(--brand-lite); color: var(--brand-dark); border: 1px solid var(--brand-mid); }
+  .tag-no  { background: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-bdr); text-decoration: line-through; text-decoration-color: rgba(155,53,53,0.35); }
+
+  .voice-note {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-lite);
+    font-size: 13px;
+    color: var(--mid);
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  .voice-block-no .voice-note { border-top-color: var(--danger-bdr); color: var(--danger-text); opacity: 0.7; }
+
+  /* PILLARS */
+  .pillar-cell {
+    background: var(--white);
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .pillar-n {
+    font-family: 'Inconsolata', monospace;
+    font-size: 9px;
+    color: var(--brand);
+    letter-spacing: 0.1em;
+    padding-top: 3px;
+    min-width: 18px;
+    opacity: 0.8;
+  }
+
+  .pillar-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0.03em;
+    color: var(--dark);
+    text-transform: uppercase;
+  }
+
+  /* FLOW */
+  .flow-wrap {
+    border: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .flow-cell {
+    padding: 28px 24px 32px;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+
+  .flow-cell:last-child { border-right: none; }
+
+  .flow-cell::after {
+    content: '→';
+    position: absolute;
+    right: -10px;
+    top: 28px;
+    font-family: 'Inconsolata', monospace;
+    font-size: 12px;
+    color: var(--brand);
+    z-index: 1;
+    background: var(--page);
+    padding: 2px 0;
+  }
+
+  .flow-cell:last-child::after { display: none; }
+
+  .flow-step-label {
+    font-family: 'Inconsolata', monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brand);
+    opacity: 0.7;
+    margin-bottom: 10px;
+  }
+
+  .flow-step-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--black);
+    margin-bottom: 10px;
+  }
+
+  .flow-step-desc { font-size: 12px; color: var(--mid); line-height: 1.6; font-weight: 300; }
+
+  .flow-note {
+    margin-top: 12px;
+    padding: 14px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: none;
+    font-size: 12px;
+    color: var(--mid);
+    font-style: italic;
+  }
+
+  /* THEMES */
+  .themes-list { list-style: none; }
+
+  .themes-list li {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--dark);
+    padding: 16px 0 16px 20px;
+    border-bottom: 1px solid var(--border);
+    border-left: 2px solid transparent;
+    line-height: 1.5;
+    transition: border-left-color 0.15s, color 0.15s;
+    cursor: default;
+  }
+
+  .themes-list li:last-child { border-bottom: none; }
+  .themes-list li:hover { border-left-color: var(--brand); color: var(--black); }
+
+  /* RULES */
+  .rules-two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .rules-col-label {
+    font-family: 'Inconsolata', monospace;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rules-col-label.yes { color: var(--brand); }
+  .rules-col-label.no  { color: var(--danger-text); }
+
+  .rules-col-label::before {
+    content: '';
+    width: 16px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+
+  .rules-list-items { list-style: none; border: 1px solid var(--border); }
+
+  .rules-list-items li {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--dark);
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+
+  .rules-list-items li:last-child { border-bottom: none; }
+  .rules-list-items.no-list li { color: var(--danger-text); background: var(--danger-bg); }
+  .rules-list-items.no-list { border-color: var(--danger-bdr); }
+  .rules-list-items.no-list li { border-bottom-color: var(--danger-bdr); }
+
+  .rm { font-family: 'Inconsolata', monospace; font-size: 10px; flex-shrink: 0; padding-top: 2px; opacity: 0.6; }
+  .rm.yes { color: var(--brand); }
+  .rm.no  { color: var(--danger-text); }
+
+  /* CLOSER */
+  .closer {
+    background: var(--black);
+    padding: 72px 56px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .closer-kicker {
+    font-family: 'Inconsolata', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .closer-kicker::before { content: ''; width: 20px; height: 1px; background: var(--brand); }
+
+  .closer-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.0;
+    text-transform: uppercase;
+    color: #ffffff;
+    letter-spacing: 0.02em;
+  }
+
+  .closer-title .accent { color: var(--brand); }
+
+  .closer-body { font-size: 14px; color: #8a8a82; line-height: 1.85; font-weight: 300; }
+  .closer-body strong { color: #c4c4b8; font-weight: 400; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 20px 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p { font-family: 'Inconsolata', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .brand-mark { color: var(--brand); opacity: 0.7; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-label     { animation: fadeUp 0.45s ease both; }
+  .hero-title     { animation: fadeUp 0.45s 0.08s ease both; }
+  .hero-statement { animation: fadeUp 0.45s 0.16s ease both; }
+  .hero-rule      { animation: fadeUp 0.45s 0.24s ease both; }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    header, .body-wrap, .closer, footer { padding-left: 24px; padding-right: 24px; }
+    .hero { padding: 48px 24px 40px; grid-template-columns: 1fr; gap: 32px; }
+    .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+    .split-panel, .voice-grid, .grid-2, .rules-two, .closer { grid-template-columns: 1fr; gap: 0; }
+    .panel-left { border-right: none; border-bottom: 1px solid var(--border); }
+    .flow-wrap { grid-template-columns: 1fr 1fr; }
+    .flow-cell::after { display: none; }
+    .closer { gap: 32px; padding: 48px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Crane<span class="logo-dot">.</span>Class</div>
+  <div class="header-right">
+    <span class="header-tag">Brand & Content Guidelines</span>
+    <span class="header-badge">Internal</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="hero-label">Brand & Content Guidelines</div>
+    <h1 class="hero-title">
+      Build<br>
+      Authority<span class="accent">.</span><br>
+      Build<br>
+      Trust<span class="accent">.</span>
+    </h1>
+  </div>
+  <div class="hero-right">
+    <p class="hero-statement">
+      Crane Class is the <strong>global knowledge base for cranes and lifting</strong>. We exist to demystify cranes, improve lifting competency, reduce project risk, and raise the standard of lift planning globally.
+    </p>
+    <div class="hero-rule">
+      <div class="hero-rule-line"></div>
+      <span class="hero-rule-text">For all content creators and new starters</span>
+      <div class="hero-rule-line"></div>
+    </div>
+  </div>
+</div>
+
+<div class="body-wrap">
+
+  <div class="section">
+    <div class="section-meta">
+      <span class="section-num">01</span>
+      <span class="section-title">Who we're for</span>
+      <div class="section-meta-line"></div>
+    </div>
+    <div class="grid-3" style="margin-bottom: 1px;">
+      <div class="audience-card">
+        <div class="audience-card-type">Primary</div>
+        <div class="audience-card-name">Project engineers</div>
+        <div class="audience-card-desc">Technically minded. Exposed to crane risk on every project. They want practical understanding fast and have zero patience for generic content.</div>
+      </div>
+      <div class="audience-card">
+        <div class="audience-card-type">Primary</div>
+        <div class="audience-card-name">Site supervisors</div>
+        <div class="audience-card-desc">Accountable for what happens on the ground. They need clarity and competence. Not motivation. Not management speak.</div>
+      </div>
+      <div class="audience-card">
+        <div class="audience-card-type">Primary</div>
+        <div class="audience-card-name">HSE personnel</div>
+        <div class="audience-card-desc">Focused on risk reduction. Crane operations are often outside their technical depth. We give them the foundation they actually need.</div>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="audience-card secondary">
+        <div class="audience-card-type">Secondary</div>
+        <div class="audience-card-name">Lift planners</div>
+        <div class="audience-card-desc">Ambitious. Want to be elite. Position for the primary audience and they follow naturally.</div>
+      </div>
+      <div class="audience-card secondary">
+        <div class="audience-card-type">Secondary</div>
+        <div class="audience-card-name">Construction managers</div>
+        <div class="audience-card-desc">Commercially exposed to crane cost and delay. They need to understand what they're accountable for.</div>
+      </div>
+      <div class="audience-card secondary">
+        <div class="audience-card-type">Secondary</div>
+        <div class="audience-card-name">Crane owners & procurement</div>
+        <div class="audience-card-desc">Need enough technical literacy to ask the right questions and make better decisions.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-meta">
+      <span class="section-num">02</span>
+      <span class="section-title">Who we attract vs. repel</span>
+      <div class="section-meta-line"></div>
+    </div>
+    <div class="split-panel">
+      <div class="panel panel-left">
+        <div class="panel-label">We attract</div>
+        <ul class="panel-list">
+          <li>People who take lift planning seriously</li>
+          <li>Those who want genuine competence, not just certificates</li>
+          <li>Engineers who respect technical depth</li>
+          <li>Professionals who understand they are accountable for risk</li>
+          <li>Ambitious lift planners who want to be elite at what they do</li>
+        </ul>
+      </div>
+      <div class="panel panel-right">
+        <div class="panel-label">We repel</div>
+        <ul class="panel-list">
+          <li>Ego-driven know-it-alls</li>
+          <li>People dismissive of lift planning</li>
+          <li>Those who consistently underestimate crane risk</li>
+          <li>Shortcut-seekers</li>
+          <li>Paperwork theatre merchants</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note-bar">
+      <p>Position correctly for the primary audience and the right secondary audience follows naturally. Write for the engineer who wants to actually understand cranes, not the one who wants to appear to.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-meta">
+      <span class="section-num">03</span>
+      <span class="section-title">Voice & tone</span>
+      <div class="section-meta-line"></div>
+    </div>
+    <div class="voice-grid">
+      <div class="voice-block voice-block-yes">
+        <div class="voice-label">The voice is</div>
+        <div class="tag-group">
+          <span class="tag tag-yes">Calm</span>
+          <span class="tag tag-yes">Experienced</span>
+          <span class="tag tag-yes">Direct</span>
+          <span class="tag tag-yes">Practical</span>
+          <span class="tag tag-yes">Grounded</span>
+          <span class="tag tag-yes">Slightly blunt</span>
+          <span class="tag tag-yes">Technically credible</span>
+          <span class="tag tag-yes">Human</span>
+          <span class="tag tag-yes">Anti-bullshit</span>
+          <span class="tag tag-yes">Commercially aware</span>
+        </div>
+        <div class="voice-note">The content should feel earned, not marketed. Like it came from someone who has stood on a project site and watched things go wrong because someone didn't understand what they were approving.</div>
+      </div>
+      <div class="voice-block voice-block-no">
+        <div class="voice-label">Never sounds like</div>
+        <div class="tag-group">
+          <span class="tag tag-no">Corporate</span>
+          <span class="tag tag-no">Motivational</span>
+          <span class="tag tag-no">Guru-like</span>
+          <span class="tag tag-no">AI-generated</span>
+          <span class="tag tag-no">Over-polished</span>
+          <span class="tag tag-no">Startup-bro</span>
+          <span class="tag tag-no">Engagement-baity</span>
+          <span class="tag tag-no">Fake authoritative</span>
+        </div>
+        <div class="voice-note">If it sounds like a content creator rather than a senior engineer, it doesn't go out. Trust is the asset. Every piece of content either builds it or erodes it.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-meta">
+      <span class="section-num">04</span>
+      <span class="section-title">Content pillars</span>
+      <div class="section-meta-line"></div>
+    </div>
+    <div class="grid-4">
+      <div class="pillar-cell"><span class="pillar-n">01</span><span class="pillar-name">Lift planning</span></div>
+      <div class="pillar-cell"><span class="pillar-n">02</span><span class="pillar-name">Reviewing lift plans</span></div>
+      <div class="pillar-cell"><span class="pillar-n">03</span><span class="pillar-name">Safety</span></div>
+      <div class="pillar-cell"><span class="pillar-n">04</span><span class="pillar-name">Commercial risk & cost</span></div>
+      <div class="pillar-cell"><span class="pillar-n">05</span><span class="pillar-name">Accountability</span></div>
+      <div class="pillar-cell"><span class="pillar-n">06</span><span class="pillar-name">Technical how-to</span></div>
+      <div class="pillar-cell"><span class="pillar-n">07</span><span class="pillar-name">Technical explanation</span></div>
+      <div class="pillar-cell"><span class="pillar-n">08</span><span class="pillar-name">Industry commentary</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-meta">
+      <span class="section-num">05</span>
+      <span class="section-title">Content ecosystem</span>
+      <div class="section-meta-line"></div>
+    </div>
+    <div class="flow-wrap">
+      <div class="flow-cell">
+        <div class="flow-step-label">Origin</div>
+        <div class="flow-step-name">Long-form thinking</div>
+        <div class="flow-step-desc">The idea originates here. Essays, frameworks, deep analysis. Everything else is downstream of this.</div>
+      </div>
+      <div class="flow-cell">
+        <div class="flow-step-label">01</div>
+        <div class="flow-step-name">YouTube</div>
+        <div class="flow-step-desc">The authority engine. Depth of trust lives here. Long-form video that earns its runtime.</div>
+      </div>
+      <div class="flow-cell">
+        <div class="flow-step-label">02</div>
+        <div class="flow-step-name">LinkedIn</div>
+        <div class="flow-step-desc">The reach engine. 3x per week minimum. Angles pulled from the core insight, written for the feed.</div>
+      </div>
+      <div class="flow-cell">
+        <div class="flow-step-label">03</div>
+        <div class="flow-step-name">Short-form clips</div>
+        <div class="flow-step-desc">Exists to send people deeper. Not to compete with entertainment content.</div>
+      </div>
+      <div class="flow-cell">
+        <div class="flow-step-label">04</div>
+        <div class="flow-step-name">Email</div>
+        <div class="flow-step-desc">The trust engine. The owned relationship. The metric here is read rate, not open rate.</div>
+      </div>
+    </div>
+    <div class="flow-note">One genuine insight repurposed across formats. Never manufacture separate content for each channel. The idea leads. The format follows.</div>
+  </div>
+
+  <div class="section">
+    <div class="section-meta">
+      <span class="section-num">06</span>
+      <span class="section-title">Recurring themes</span>
+      <div class="section-meta-line"></div>
+    </div>
+    <div class="grid-2">
+      <ul class="themes-list">
+        <li>Accountability cannot be outsourced</li>
+        <li>Crane risk is consistently misunderstood on project sites</li>
+        <li>Reviewing lift plans is a real skill, not a rubber-stamp exercise</li>
+      </ul>
+      <ul class="themes-list">
+        <li>Competence reduces risk and cost. Every time.</li>
+        <li>Practical judgment beats paperwork theatre</li>
+        <li>The person signing off a lift plan needs to understand what they're signing</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-meta">
+      <span class="section-num">07</span>
+      <span class="section-title">Content rules</span>
+      <div class="section-meta-line"></div>
+    </div>
+    <div class="rules-two">
+      <div>
+        <div class="rules-col-label yes">Every piece of content must</div>
+        <ul class="rules-list-items">
+          <li><span class="rm yes">✓</span>Have a clear purpose and a meaningful angle</li>
+          <li><span class="rm yes">✓</span>Reinforce Crane Class positioning</li>
+          <li><span class="rm yes">✓</span>Feel genuinely useful to the target audience</li>
+          <li><span class="rm yes">✓</span>Sound like real-world experience</li>
+          <li><span class="rm yes">✓</span>Strengthen credibility, not dilute it</li>
+          <li><span class="rm yes">✓</span>Improve audience confidence and understanding</li>
+          <li><span class="rm yes">✓</span>Sound like Liam, not a copywriter</li>
+        </ul>
+      </div>
+      <div>
+        <div class="rules-col-label no">Content must never be</div>
+        <ul class="rules-list-items no-list">
+          <li><span class="rm no">✕</span>Generic advice or recycled LinkedIn content</li>
+          <li><span class="rm no">✕</span>Fake controversy or engagement bait</li>
+          <li><span class="rm no">✕</span>Hollow inspiration or motivational filler</li>
+          <li><span class="rm no">✕</span>Trying too hard to sound smart</li>
+          <li><span class="rm no">✕</span>Corporate, over-polished, or AI-sounding</li>
+          <li><span class="rm no">✕</span>Chasing engagement at the cost of trust</li>
+          <li><span class="rm no">✕</span>Longer than it needs to be</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="closer">
+  <div>
+    <div class="closer-kicker">The standard</div>
+    <div class="closer-title">
+      Trust is the<br>
+      only KPI<br>
+      that <span class="accent">matters.</span>
+    </div>
+  </div>
+  <div>
+    <p class="closer-body">
+      Not follower count. Not reach. Not likes.<br><br>
+      When a project engineer searches for lift planning guidance and <strong>Crane Class is the first and last place they look</strong> — that's when the brand is working.<br><br>
+      Every piece of content either builds that or erodes it. There is no neutral.
+    </p>
+  </div>
+</div>
+
+<footer>
+  <p><span class="brand-mark">Crane Class</span> — Brand & Content Guidelines</p>
+  <p>Internal use &nbsp;/&nbsp; Not for distribution</p>
+</footer>
+
+</body>
+</html>
